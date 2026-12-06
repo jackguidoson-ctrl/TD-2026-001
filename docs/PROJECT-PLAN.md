@@ -96,6 +96,7 @@ TD-2026-001 remains a long-duration historical preservation and verification exp
 - Added a dynamic CI hash-verification path and pinned the checkout action to a verified full commit SHA.
 - Added a `skills.sh.json` grouping for the portable Agent Skill and installation instructions to the README and AI discovery index.
 - Verified GitHub Actions run 46 succeeded after the v1.1 byte restoration.
+- Verified hardened GitHub Actions run 55 passed all required-file, JSON, root-manifest hash, continuity-manifest hash, and secret-pattern checks.
 
 ### Remaining release and archive gates
 
