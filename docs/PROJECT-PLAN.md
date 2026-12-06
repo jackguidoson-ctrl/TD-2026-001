@@ -84,3 +84,27 @@
 ## Identity guardrail
 
 TD-2026-001 remains a long-duration historical preservation and verification experiment. Its capability objective is reliable cross-intelligence understanding and communication, not unrestricted capability growth.
+
+
+## Stewardship update — 2026-12-06
+
+### Completed in this review
+
+- Restored all three GitHub v1.1 copies from the preserved Library original, including the original terminal newline; the canonical SHA-256 now matches all three copies.
+- Finalized the v2.4 continuity-kit SHA-256.
+- Added `TD-2026-001-v2.4-integrity-manifest.json` covering core versions and the v2.4 research ledger.
+- Added a dynamic CI hash-verification path and pinned the checkout action to a verified full commit SHA.
+- Added a `skills.sh.json` grouping for the portable Agent Skill and installation instructions to the README and AI discovery index.
+- Verified GitHub Actions run 46 succeeded after the v1.1 byte restoration.
+
+### Remaining release and archive gates
+
+1. Choose a standard reuse license and confirm author/citation metadata.
+2. Enable GitHub immutable releases and protect the `main` branch.
+3. Publish a formally frozen v2.4 tag/release only after the license and metadata are settled.
+4. Enable the repository in Zenodo before publishing the release, then verify the version DOI and concept DOI.
+5. Submit the public Git repository to Software Heritage and record the resulting SWHID.
+6. Upload a release package to Internet Archive and verify retrieval and checksums.
+7. Create a mirror under independent account control and at least one offline copy.
+8. Investigate the missing canonical v2.2 file without reconstructing it.
+9. Test the continuity kit with a custodian who did not create it.
