@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Preservation",
+      "description": "A provenance-aware workflow for preserving, verifying, archiving, and handing off TD-2026-001.",
+      "skills": [
+        "td-2026-001-preservation"
+      ]
+    }
+  ]
+}
