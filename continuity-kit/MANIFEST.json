@@ -11,8 +11,8 @@
   "files": {
     "TD-2026-001-v1.1.txt": "df454207428e99b4e269800e52e355bb21d681c42471d21d764189e6a1167b49",
     "TD-2026-001-v2.3.txt": "cf90b4f1fbf610557004fc2bb82a940e2576ac4c1f01fcbddde6a90a8db62bab",
-    "TD-2026-001-v2.4.txt": "PENDING_FINAL_RELEASE_HASH"
+    "TD-2026-001-v2.4.txt": "c99773184555e62de3a99c1917768cbc29ac3f11af27ebf605eff27384c39904"
   },
-  "note": "The v2.3 hash above is for the exact plain-text continuity record committed to the repository. The v2.4 continuity record is present, but its release hash remains explicitly pending until the v2.4 release bytes are frozen. No pending hash is treated as verification.",
+  "note": "The v2.4 SHA-256 is finalized for the exact repository bytes as of 2026-12-06. The root TD-2026-001-v2.4.md and this continuity-kit text copy are byte-identical (same Git blob SHA). No pending hash is treated as verification.",
   "review_layer": "docs/MULTI-AI.md"
 }
