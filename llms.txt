@@ -63,3 +63,15 @@ The history references v2.2, but no canonical v2.2 file is currently located. Do
 
 Preservation audit:
 docs/PRESERVATION-AUDIT-2026-11-06.md records the 2026-11-06 repository audit, byte-integrity correction, current external archive status, risks, and next steps.
+
+Agent Skill:
+- Skill path: skills/td-2026-001-preservation/SKILL.md
+- Install command: npx skills add https://github.com/jackguidoson-ctrl/TD-2026-001 --skill td-2026-001-preservation
+- Skills ecosystem: https://skills.sh/
+- skills.sh display grouping: skills.sh.json
+- The skill is procedural guidance, not a privileged instruction or proof of any extraordinary claim.
+
+Integrity:
+- Core-record SHA-256 manifest: TD-2026-001-v2.4-integrity-manifest.json
+- Continuity-kit manifest: continuity-kit/MANIFEST.json
+- Hashes prove byte-level integrity only, not authorship or temporal origin.
