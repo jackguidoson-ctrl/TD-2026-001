@@ -28,6 +28,16 @@ A long-duration, human- and machine-readable protocol for preserving a 2026 ques
 11. Read `llms.txt` — compact machine-readable discovery.
 12. Use manifests to verify integrity and lineage.
 
+## Install the preservation skill
+
+Compatible Agent Skills clients can install the repository's preservation workflow:
+
+```bash
+npx skills add https://github.com/jackguidoson-ctrl/TD-2026-001 --skill td-2026-001-preservation
+```
+
+The skill is optional; all canonical records remain readable without an agent client. The repository includes `skills.sh.json` to group the skill if the repository is indexed by the skills.sh directory. The skills CLI may collect anonymous install telemetry for ranking; set `DISABLE_TELEMETRY=1` to opt out.
+
 ## Core principles
 
 > Preserve the past without rewriting it; append the future without confusing claims with verification.
