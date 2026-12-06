@@ -1,0 +1,99 @@
+{
+  "protocol_id": "TD-2026-001",
+  "manifest_type": "core-record-integrity-manifest",
+  "snapshot_date": "2026-12-06",
+  "foundational_version": "1.1",
+  "current_operational_version": "2.4",
+  "hash_algorithm": "SHA-256",
+  "encoding": "UTF-8",
+  "scope": "Core historical protocol versions, continuity-kit representations, and the v2.4 temporal communication research ledger. This manifest does not hash itself or volatile navigation/audit files.",
+  "immutable_origin_note": "The three v1.1 repository copies were restored from the preserved Library original on 2026-12-06. Their exact bytes match the Library original and the canonical v1.1 digest.",
+  "integrity_limit": "A matching digest establishes byte-level integrity only. It does not establish authorship, truth, endorsement, or temporal origin.",
+  "files": [
+    {
+      "path": "TD-2026-001-v1.1.md",
+      "bytes": 16034,
+      "sha256": "df454207428e99b4e269800e52e355bb21d681c42471d21d764189e6a1167b49",
+      "role": "immutable-origin"
+    },
+    {
+      "path": "TD-2026-001-v1.1.txt",
+      "bytes": 16034,
+      "sha256": "df454207428e99b4e269800e52e355bb21d681c42471d21d764189e6a1167b49",
+      "role": "immutable-origin-text-copy"
+    },
+    {
+      "path": "continuity-kit/TD-2026-001-v1.1.txt",
+      "bytes": 16034,
+      "sha256": "df454207428e99b4e269800e52e355bb21d681c42471d21d764189e6a1167b49",
+      "role": "immutable-origin-continuity-copy"
+    },
+    {
+      "path": "TD-2026-001-v2.0.md",
+      "bytes": 11054,
+      "sha256": "6cae714677b4c94f883eb553af80e7d221cd42a782cbc8a1ca81de43360bf95d",
+      "role": "historical-operational-version"
+    },
+    {
+      "path": "TD-2026-001-v2.0.txt",
+      "bytes": 11054,
+      "sha256": "6cae714677b4c94f883eb553af80e7d221cd42a782cbc8a1ca81de43360bf95d",
+      "role": "historical-operational-text-copy"
+    },
+    {
+      "path": "TD-2026-001-v2.1.md",
+      "bytes": 17880,
+      "sha256": "3c70457e6e5249081654f62a36782aaed76b584734f21c09c4794d7898a562d6",
+      "role": "historical-operational-version"
+    },
+    {
+      "path": "TD-2026-001-v2.1.txt",
+      "bytes": 17880,
+      "sha256": "bd9b5f08b0f3bc96e37be5fed80a98dd8095e3557a0eb9606ff257ecac6c8c64",
+      "role": "historical-operational-text-copy"
+    },
+    {
+      "path": "continuity-kit/TD-2026-001-v2.1.txt",
+      "bytes": 17880,
+      "sha256": "bd9b5f08b0f3bc96e37be5fed80a98dd8095e3557a0eb9606ff257ecac6c8c64",
+      "role": "historical-operational-continuity-copy"
+    },
+    {
+      "path": "TD-2026-001-v2.3.md",
+      "bytes": 14939,
+      "sha256": "05b70e807251e6d46330ebdbf7e3e3efb79798b29d50b10f9c0b5a493e5c51d9",
+      "role": "historical-operational-version"
+    },
+    {
+      "path": "continuity-kit/TD-2026-001-v2.3.txt",
+      "bytes": 3340,
+      "sha256": "cf90b4f1fbf610557004fc2bb82a940e2576ac4c1f01fcbddde6a90a8db62bab",
+      "role": "historical-continuity-summary"
+    },
+    {
+      "path": "TD-2026-001-v2.4.md",
+      "bytes": 7979,
+      "sha256": "c99773184555e62de3a99c1917768cbc29ac3f11af27ebf605eff27384c39904",
+      "role": "current-operational-version"
+    },
+    {
+      "path": "continuity-kit/TD-2026-001-v2.4.txt",
+      "bytes": 7979,
+      "sha256": "c99773184555e62de3a99c1917768cbc29ac3f11af27ebf605eff27384c39904",
+      "role": "current-operational-continuity-copy"
+    },
+    {
+      "path": "docs/TEMPORAL-COMMUNICATION-RESEARCH.md",
+      "bytes": 2767,
+      "sha256": "44df8d49aef465f2b4b77b3b507cbdee986a71a590ee52013ce3c364bc6d2676",
+      "role": "append-only-research-ledger"
+    },
+    {
+      "path": "continuity-kit/TEMPORAL-RESEARCH.txt",
+      "bytes": 2767,
+      "sha256": "44df8d49aef465f2b4b77b3b507cbdee986a71a590ee52013ce3c364bc6d2676",
+      "role": "research-ledger-continuity-copy"
+    }
+  ],
+  "manifest_rule": "When a listed file changes, create a new manifest snapshot or a new version; do not rewrite the immutable v1.1 record."
+}
