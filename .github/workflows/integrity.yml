@@ -2,9 +2,11 @@ name: TD-2026-001 integrity checks
 
 on:
   push:
-    branches: [main, research-integration-v2.2]
+    branches: [main, research-integration-v2.2, v2.4-temporal-research]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 6 * *"
 
 permissions:
   contents: read
@@ -12,10 +14,14 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
+
       - name: Validate required preservation files
         shell: bash
         run: |
@@ -23,49 +29,89 @@ jobs:
           test -f README.md
           test -f AGENTS.md
           test -f skills/td-2026-001-preservation/SKILL.md
+          test -f skills.sh.json
           test -f docs/PRESERVATION-AUDIT-2026-11-06.md
+          test -f docs/PRESERVATION-AUDIT-2026-12-06.md
           test -f llms.txt
           test -f CITATION.cff
+          test -f LICENSE.txt
+          test -f TD-2026-001-manifest.json
+          test -f TD-2026-001-v2.4-integrity-manifest.json
           test -f TD-2026-001-v1.1.md
+          test -f TD-2026-001-v1.1.txt
           test -f TD-2026-001-v2.0.md
+          test -f TD-2026-001-v2.0.txt
           test -f TD-2026-001-v2.1.md
+          test -f TD-2026-001-v2.1.txt
           test -f TD-2026-001-v2.3.md
           test -f TD-2026-001-v2.4.md
-          test -f TD-2026-001-v1.1.txt
-          test -f TD-2026-001-v2.1.txt
           test -f continuity-kit/START-HERE.txt
           test -f continuity-kit/VERIFY.txt
           test -f continuity-kit/DECODER.txt
           test -f continuity-kit/CONTEXT.txt
           test -f continuity-kit/HISTORY.txt
+          test -f continuity-kit/MANIFEST.json
+          test -f continuity-kit/TD-2026-001-v1.1.txt
+          test -f continuity-kit/TD-2026-001-v2.1.txt
           test -f continuity-kit/TD-2026-001-v2.3.txt
           test -f continuity-kit/TD-2026-001-v2.4.txt
           test -f docs/TEMPORAL-COMMUNICATION-RESEARCH.md
           test -f continuity-kit/TEMPORAL-RESEARCH.txt
           test -f docs/MULTI-AI.md
-      - name: Check JSON syntax
+
+      - name: Validate JSON metadata
         shell: bash
         run: |
           set -euo pipefail
           python -m json.tool TD-2026-001-manifest.json >/dev/null
           python -m json.tool TD-2026-001-manifest-v2.0.json >/dev/null
+          python -m json.tool TD-2026-001-v2.4-integrity-manifest.json >/dev/null
           python -m json.tool continuity-kit/MANIFEST.json >/dev/null
-      - name: Verify continuity-kit hashes
+          python -m json.tool skills.sh.json >/dev/null
+
+      - name: Verify core-record integrity manifest
         shell: bash
         run: |
           set -euo pipefail
-          V11_SHA="df454207428e99b4e269800e52e355bb21d681c42471d21d764189e6a1167b49"
-          test "$(sha256sum TD-2026-001-v1.1.md | cut -d' ' -f1)" = "$V11_SHA"
-          test "$(sha256sum TD-2026-001-v1.1.txt | cut -d' ' -f1)" = "$V11_SHA"
-          test "$(sha256sum continuity-kit/TD-2026-001-v1.1.txt | cut -d' ' -f1)" = "$V11_SHA"
-          test "$(sha256sum continuity-kit/TD-2026-001-v2.3.txt | cut -d' ' -f1)" = "cf90b4f1fbf610557004fc2bb82a940e2576ac4c1f01fcbddde6a90a8db62bab"
-          V24_EXPECTED="$(python -c 'import json; print(json.load(open("continuity-kit/MANIFEST.json"))["files"]["TD-2026-001-v2.4.txt"])')"
-          V24_ACTUAL="$(sha256sum continuity-kit/TD-2026-001-v2.4.txt | cut -d' ' -f1)"
-          if [[ "$V24_EXPECTED" == "PENDING_FINAL_RELEASE_HASH" ]]; then
-            echo "::warning::v2.4 SHA-256 is pending; freeze exact release bytes and update the manifest."
-          else
-            test "$V24_ACTUAL" = "$V24_EXPECTED"
-          fi
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path("TD-2026-001-v2.4-integrity-manifest.json").read_text(encoding="utf-8"))
+          for entry in manifest["files"]:
+              path = Path(entry["path"])
+              data = path.read_bytes()
+              actual_size = len(data)
+              actual_hash = hashlib.sha256(data).hexdigest()
+              if actual_size != entry["bytes"]:
+                  raise SystemExit(f"SIZE MISMATCH: {path}: {actual_size} != {entry['bytes']}")
+              if actual_hash != entry["sha256"]:
+                  raise SystemExit(f"SHA-256 MISMATCH: {path}: {actual_hash} != {entry['sha256']}")
+              print(f"OK {path} {actual_size} bytes {actual_hash}")
+          PY
+
+      - name: Verify continuity-kit manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path("continuity-kit/MANIFEST.json").read_text(encoding="utf-8"))
+          base = Path("continuity-kit")
+          for relative_path, expected_hash in manifest["files"].items():
+              if expected_hash == "PENDING_FINAL_RELEASE_HASH":
+                  raise SystemExit(f"PENDING HASH: {relative_path}")
+              path = base / relative_path
+              actual_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+              if actual_hash != expected_hash:
+                  raise SystemExit(f"SHA-256 MISMATCH: {path}: {actual_hash} != {expected_hash}")
+              print(f"OK {path} {actual_hash}")
+          PY
+
       - name: Detect obvious secret material
         shell: bash
         run: |
