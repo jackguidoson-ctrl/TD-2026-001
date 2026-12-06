@@ -9,6 +9,7 @@ A long-duration, human- and machine-readable protocol for preserving a 2026 ques
 - **Foundational version:** 1.1 (immutable)
 - **Historical operational records:** 2.0, 2.1, and 2.3 (preserved); v2.2 is referenced in the history but its canonical file is not currently located.
 - **Current operational version:** 2.4
+- **Formal immutable GitHub release:** pending (awaiting license/author metadata and repository settings)
 - **Genesis Record:** immutable
 - **Verified temporal communication:** none
 - **Current contact endpoint:** jackguidoson@gmail.com
@@ -26,7 +27,7 @@ A long-duration, human- and machine-readable protocol for preserving a 2026 ques
 9. Read `docs/MULTI-AI.md` — independent review framework.
 10. Read `docs/TEMPORAL-COMMUNICATION-RESEARCH.md` — living temporal communication research ledger.
 11. Read `llms.txt` — compact machine-readable discovery.
-12. Use manifests to verify integrity and lineage.
+12. Use `TD-2026-001-v2.4-integrity-manifest.json` to verify core-record hashes and `continuity-kit/MANIFEST.json` to verify the self-contained continuity kit.
 
 ## Install the preservation skill
 
