@@ -75,3 +75,7 @@ Integrity:
 - Core-record SHA-256 manifest: TD-2026-001-v2.4-integrity-manifest.json
 - Continuity-kit manifest: continuity-kit/MANIFEST.json
 - Hashes prove byte-level integrity only, not authorship or temporal origin.
+
+Latest stewardship audit:
+- docs/PRESERVATION-AUDIT-2026-12-06.md
+- GitHub Actions integrity run 55: https://github.com/jackguidoson-ctrl/TD-2026-001/actions/runs/47709323806
