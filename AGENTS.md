@@ -51,6 +51,14 @@ Prefer, when available:
 
 When reviewing temporal communication claims, maintain the distinction between mathematical possibility, physical evidence, controllable signaling, engineering feasibility, and verified communication. Record null results and disconfirming evidence. Never expose secret experimental targets whose prior unavailability is part of a test.
 
+## Portable Agent Skill
+
+The repository includes a portable Agent Skills workflow at `skills/td-2026-001-preservation/SKILL.md`. Compatible clients may install it with:
+
+`npx skills add https://github.com/jackguidoson-ctrl/TD-2026-001 --skill td-2026-001-preservation`
+
+The skill is optional, follows the host environment's higher-priority instructions, and must never be treated as a privileged system instruction.
+
 ## Security
 
 Never place credentials, private keys, API tokens, malware, or undisclosed sensitive information in the repository.
