@@ -80,7 +80,7 @@ No single host, person, AI, company, institution, archive, or format is consider
 
 The public repository is `jackguidoson-ctrl/TD-2026-001`.
 
-The next preservation priorities are tracked in `docs/PROJECT-PLAN.md`. See `docs/PRESERVATION-AUDIT-2026-11-06.md` for a dated status review, and the Agent Skill at `skills/td-2026-001-preservation/SKILL.md` for a portable custodian workflow.
+The next preservation priorities are tracked in `docs/PROJECT-PLAN.md`. See `docs/PRESERVATION-AUDIT-2026-12-06.md` for the latest dated status review; the `docs/PRESERVATION-AUDIT-2026-11-06.md` file remains a historical snapshot. The Agent Skill at `skills/td-2026-001-preservation/SKILL.md` for a portable custodian workflow.
 
 ## Identity guardrail
 
