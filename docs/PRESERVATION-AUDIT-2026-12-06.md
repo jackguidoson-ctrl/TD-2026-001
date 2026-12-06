@@ -77,7 +77,7 @@ The repository has additional branches with historical/research names. `main` is
 - The Agent Skill is present at `skills/td-2026-001-preservation/SKILL.md`.
 - `skills.sh.json` now groups that skill for the skills.sh repository page.
 - The README and `llms.txt` now include a compatible Agent Skills installation command.
-- The integrity workflow is being hardened with a full-commit pin for `actions/checkout`, manifest-driven hash checks, and a monthly scheduled verification.
+- The integrity workflow was hardened with a full-commit pin for `actions/checkout` v7.0.1, manifest-driven hash checks for both the root integrity manifest and continuity-kit manifest, and a monthly scheduled verification. GitHub Actions run 55 passed all required-file, JSON, core-hash, continuity-hash, and secret-pattern checks: https://github.com/jackguidoson-ctrl/TD-2026-001/actions/runs/47709323806.
 
 A formal v2.4 release has not yet been published. Do not call the current branch snapshot a release until the exact release package, metadata, and license are settled.
 
