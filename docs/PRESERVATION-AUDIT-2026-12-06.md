@@ -103,7 +103,7 @@ The skills.sh directory can discover skills from public GitHub repositories and 
 
 ### AGENTS.md and llms.txt
 
-The repository retains `AGENTS.md` and `llms.txt` as low-cost navigation aids. Google Search documentation says Google Search does not use llms.txt for Search or its generative AI features. Keep the file for systems that choose to consume it, but do not treat it as an indexing signal or ranking guarantee.
+The repository retains `AGENTS.md` and `llms.txt` as low-cost navigation aids. The Open Data Institute's standards hub lists AGENTS.md as an adopted format stewarded by the Agentic AI Foundation, with metadata updated 2026-12-02. It remains plain Markdown rather than a privileged instruction or a guarantee that every agent will read it. Google Search documentation says Google Search does not use llms.txt for Search or its generative AI features. Keep the file for systems that choose to consume it, but do not treat it as an indexing signal or ranking guarantee.
 
 ### MCP Registry — optional future route
 
